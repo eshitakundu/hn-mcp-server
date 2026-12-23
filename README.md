@@ -45,21 +45,13 @@ Built with the official Python `mcp` SDK. No API keys required.
 ```bash
 git clone https://github.com/eshitakundu/hn-mcp-server
 cd hn-mcp-server
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-# macOS/Linux
-source venv/bin/activate
-
-pip install -r requirements.txt
+uv sync
 ```
 
 ### Test with MCP Inspector
 
 ```bash
-mcp dev server.py
+uv run mcp dev server.py
 ```
 
 Opens the MCP Inspector in your browser. From there you can list tools, call them with arguments, read resources, and inspect the raw JSON-RPC messages.
@@ -74,8 +66,8 @@ Add to `%APPDATA%\Claude\claude_desktop_config.json` (Windows) or `~/Library/App
 {
   "mcpServers": {
     "hn-server": {
-      "command": "python",
-      "args": ["C:\\full\\path\\to\\hn-mcp-server\\server.py"]
+      "command": "uv",
+      "args": ["--directory", "C:\\full\\path\\to\\hn-mcp-server", "run", "server.py"]
     }
   }
 }
@@ -102,6 +94,6 @@ Claude will call your tools automatically and use the results in its response.
 
 ## Stack
 
-- Python 3.11+
+- Python 3.12+
 - [`mcp`](https://github.com/modelcontextprotocol/python-sdk) — official MCP Python SDK
 - [`httpx`](https://www.python-httpx.org/) — HTTP client
